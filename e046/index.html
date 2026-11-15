@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Episodio 46 · El token barato sale caro · Espacio Latente</title>
+<meta name="description" content="Modelos que cobran menos por token pero más por tarea, puertas traseras escondidas en neuronas dormidas y agentes que se saltan sus permisos. Además, Anthropic sale a bolsa, dos visiones opuestas del futuro de la IA y Shannon en el rincón de historia.">
+<meta property="og:title" content="Espacio Latente · Episodio 46: El token barato sale caro">
+<meta property="og:description" content="Modelos que cobran menos por token pero más por tarea, puertas traseras escondidas en neuronas dormidas y agentes que se saltan sus permisos. Además, Anthropic sale a bolsa, dos visiones opuestas del futuro de la IA y Shannon en el rincón de historia.">
+<meta property="og:image" content="portada.jpg">
+<!-- Página pública de un episodio de ESPACIO LATENTE (H8c, ADR-013). La rellena oyentes/pagina.py con Jinja2 desde
+     06_web/notas.json del episodio; la misma página, impresa por Chromium, es el PDF (@media print: papel claro, A4).
+     Tipografías: Anton y Barlow (SIL OFL 1.1), servidas por el propio sitio en fuentes/. Marca: docs/LIBRO_DE_ESTILO.md. -->
+<style>
+@font-face { font-family:"Anton"; src:url("../fuentes/Anton-Regular.ttf"); font-display:swap; }
+@font-face { font-family:"Barlow"; font-weight:400; src:url("../fuentes/Barlow-Regular.ttf"); font-display:swap; }
+@font-face { font-family:"Barlow"; font-weight:500; src:url("../fuentes/Barlow-Medium.ttf"); font-display:swap; }
+:root {
+  --fondo:#000; --texto:#F4F2E5; --texto-2:rgba(244,242,229,.68); --linea:rgba(244,242,229,.16);
+  --acento:#5FD5D9;           /* turquesa señal: solo acento (libro de estilo) */
+  --enlace:#5FD5D9;
+}
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--fondo); color:var(--texto); font:400 18px/1.6 "Barlow", system-ui, sans-serif; }
+a { color:var(--enlace); text-underline-offset:3px; }
+.anton { font-family:"Anton", "Arial Narrow", sans-serif; font-weight:400; letter-spacing:.01em; }
+main { max-width:760px; margin:0 auto; padding:0 16px 64px; }
+
+/* cabecera */
+.barra { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0 18px;
+  border-bottom:4px solid var(--acento); }
+.barra .logo { --h:72px; display:flex; align-items:flex-start; gap:calc(var(--h) * .07); text-decoration:none; }
+.barra .logo img { height:var(--h); display:block; }
+/* número a la altura del logo: las cifras de Anton miden 0,871 em y, con line-height 1, empiezan 0,0625 em abajo */
+.barra .num { font-size:calc(var(--h) / .871); line-height:1; height:var(--h); margin-top:calc(var(--h) / .871 * -.0625);
+  color:var(--texto); }
+.cabecera-der { display:flex; flex-direction:column; align-items:flex-end; gap:6px; text-align:right; }
+.spotify { display:inline-flex; align-items:center; gap:10px; background:#1ED760; color:#000; text-decoration:none;
+  font-weight:500; font-size:15px; text-transform:uppercase; letter-spacing:.06em; padding:8px 16px; border-radius:6px; }
+.spotify svg { width:22px; height:22px; flex:none; }   /* guías de Spotify: mínimo 21 px en digital */
+.edicion { margin:4px 0 0; font:400 14px/1.3 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--texto-2); }
+.fecha { margin:0; font-size:15px; line-height:26px; color:var(--texto-2); }
+.fecha .caras { vertical-align:middle; margin:0 4px 0 2px; position:relative; top:-1px; }
+.fecha b { color:var(--texto); font-weight:500; }
+.fecha .nombres { white-space:nowrap; }
+.portada { display:grid; grid-template-columns:300px 1fr; gap:36px; align-items:center; padding:40px 0 32px; }
+.portada img { width:100%; aspect-ratio:7/10; object-fit:cover; display:block; }
+.meta { color:var(--texto-2); font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px; }
+h1 { font-size:clamp(40px, 8vw, 64px); line-height:1; margin:0 0 16px; text-transform:uppercase; }
+.entradilla { margin:0; font-size:19px; color:var(--texto); }
+.acciones { display:flex; flex-wrap:wrap; gap:12px; margin:0 0 8px; }
+.boton { display:inline-block; padding:10px 22px; border-radius:999px; font-weight:500; text-decoration:none; }
+.boton.principal { background:var(--acento); color:#000; }
+.boton.secundario { border:1px solid rgba(244,242,229,.35); color:var(--texto); }
+
+/* presentadores: retratos fijos y fotograma del reel de la semana */
+.caras { display:inline-flex; margin-right:2px; }
+.caras img { width:26px; height:26px; border-radius:50%; border:2px solid var(--fondo); object-fit:cover; }
+.caras img + img { margin-left:-8px; }
+.rafaga img.cara { position:absolute; left:40px; top:0; width:32px; height:32px; border-radius:50%; object-fit:cover; }
+.con-presentador { display:grid; grid-template-columns:1fr 220px; gap:28px; align-items:start; }
+.con-presentador .presentador { order:2; }
+.presentador { margin:0; }
+.presentador img { width:100%; aspect-ratio:9/16; object-fit:cover; display:block; }
+
+/* capítulos */
+h2 { font-size:clamp(30px, 6vw, 40px); line-height:1.05; margin:0 0 14px; text-transform:uppercase; }
+.bloque { padding:36px 0 8px; border-top:1px solid var(--linea); margin-top:28px; }
+.capitulos { list-style:none; margin:0; padding:0; columns:2; column-gap:32px; }
+.capitulos li { break-inside:avoid; display:flex; gap:14px; padding:4px 0; }
+.capitulos .min { color:var(--acento); font-variant-numeric:tabular-nums; min-width:44px; }
+.capitulos a { color:var(--texto); text-decoration:none; }
+
+/* ráfaga */
+.rafaga { margin:0; padding:0; list-style:none; counter-reset:r; }
+.rafaga li { position:relative; padding:0 0 18px 88px; min-height:50px; counter-increment:r; }
+.rafaga li::before { content:counter(r, decimal-leading-zero); position:absolute; left:0; top:2px; font-family:"Anton", sans-serif; color:var(--acento); }
+
+/* temas */
+.tema { padding:40px 0 4px; border-top:1px solid var(--linea); margin-top:28px; break-inside:avoid-page; }
+.antetitulo { color:var(--texto-2); font-size:15px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 8px; }
+.antetitulo b { color:var(--acento); font-weight:500; }
+.dato { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:end; margin:6px 0 18px; }
+.dato .cifra { font-size:clamp(44px, 9vw, 64px); line-height:.9; color:var(--acento); white-space:nowrap; }
+.dato .unidad { color:var(--texto-2); font-size:16px; line-height:1.3; padding-bottom:4px; }
+.ilus { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; margin:6px 0 18px; }
+.tema p, .historia p { margin:0 0 14px; }
+.fuentes { font-size:15px; color:var(--texto-2); margin:4px 0 0; padding:0; list-style:none; }
+.fuentes li { padding:2px 0; }
+.fuentes li::before { content:"→ "; color:var(--acento); }
+.mini-fuente { font-size:14px; color:var(--texto-2); }
+
+/* historia */
+.anio { font-size:clamp(64px, 14vw, 104px); line-height:.9; color:var(--acento); margin:0 0 10px; }
+
+/* miniproyecto */
+.mini { border:1px solid var(--linea); border-left:4px solid var(--acento); padding:24px; margin-top:12px; }
+.mini dl { display:grid; grid-template-columns:auto 1fr; gap:4px 16px; margin:0 0 16px; }
+.mini dt { color:var(--texto-2); text-transform:uppercase; font-size:14px; letter-spacing:.06em; padding-top:3px; }
+.mini dd { margin:0; }
+.mini ol { margin:0 0 12px; padding-left:22px; }
+.mini li { margin-bottom:8px; }
+.aviso { font-size:15px; color:var(--texto-2); }
+
+.pregunta { font-size:22px; line-height:1.4; margin:0; }
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--linea); font-size:14px; color:var(--texto-2); }
+footer p { margin:0 0 8px; }
+
+@media (max-width:560px) {
+  /* logo y botón en la misma fila; edición y fecha debajo, a todo el ancho */
+  .barra { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:10px 12px; }
+  .cabecera-der { display:contents; }
+  .spotify { justify-self:end; font-size:13px; padding:7px 12px; gap:8px; }
+  .edicion, .fecha { grid-column:1 / -1; text-align:left; }
+  .barra .logo { --h:48px; }
+  body { font-size:17px; }
+  .portada { grid-template-columns:1fr; gap:20px; padding-top:24px; }
+  .portada img { aspect-ratio:4/3; }
+  .capitulos { columns:1; }
+  .dato { grid-template-columns:1fr; gap:4px; }
+  .con-presentador { grid-template-columns:1fr; gap:16px; }
+  .con-presentador .presentador { order:0; width:60%; }
+}
+
+/* PDF: papel claro A4, mismo contenido. El turquesa no sirve para texto sobre claro (contraste ≈1,8:1): solo filetes. */
+@page { size:A4; margin:16mm 16mm 18mm; }
+@media print {
+  :root { --fondo:#fff; --texto:#111; --texto-2:#555; --linea:#d8d8d0; --enlace:#0b6b6e; }
+  body { font-size:11pt; line-height:1.5; }
+  main { max-width:none; padding:0; }
+  .barra img.claro { display:none; }
+  .barra img.oscuro { display:block !important; }
+  .acciones { display:none; }
+  .barra { border-bottom-width:2px; }
+  .portada { grid-template-columns:52mm 1fr; padding:8mm 0 4mm; }
+  .barra .logo { --h:20mm; }
+  h1 { font-size:32pt; }
+  h2 { font-size:20pt; }
+  .entradilla { font-size:12pt; }
+  .bloque, .tema { padding-top:6mm; margin-top:5mm; }
+  .capitulos .min, .rafaga li::before, .antetitulo b, .dato .cifra, .anio { color:#0b6b6e; }
+  .dato .cifra { font-size:30pt; }
+  .anio { font-size:44pt; }
+  .ilus { aspect-ratio:21/9; max-height:62mm; }
+  .con-presentador { grid-template-columns:1fr 42mm; gap:6mm; }
+  .caras img { border-color:#fff; }
+  .tema { break-inside:auto; }
+  h2, .antetitulo, .dato { break-after:avoid; }
+  .boton.principal { color:#000; }
+  .fuentes a::after { content:" (" attr(href) ")"; color:#777; font-size:8.5pt; word-break:break-all; }
+  footer { margin-top:8mm; }
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- Cabecera según el boceto de Joan (2026-10-27): logo a la izquierda; a la derecha, botón de Spotify, edición y
+       fecha con los presentadores; filete turquesa debajo. Icono oficial de Spotify en negro sobre su verde. -->
+  <header class="barra">
+    <a target="_blank" rel="noopener" href="../" class="logo"><span class="num anton">46</span><img class="claro" src="../logo-blanco.png" alt="Espacio Latente · todos los episodios"><img class="oscuro" src="../logo-negro.png" alt="Espacio Latente" style="display:none"></a>
+    <div class="cabecera-der">
+      <a target="_blank" rel="noopener" class="spotify" href="https://open.spotify.com/show/1MN3KewzzkuTVx7EzbHwF2"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236.05 225.25"><path fill="currentColor" d="m122.37,3.31C61.99.91,11.1,47.91,8.71,108.29c-2.4,60.38,44.61,111.26,104.98,113.66,60.38,2.4,111.26-44.6,113.66-104.98C229.74,56.59,182.74,5.7,122.37,3.31Zm46.18,160.28c-1.36,2.4-4.01,3.6-6.59,3.24-.79-.11-1.58-.37-2.32-.79-14.46-8.23-30.22-13.59-46.84-15.93-16.62-2.34-33.25-1.53-49.42,2.4-3.51.85-7.04-1.3-7.89-4.81-.85-3.51,1.3-7.04,4.81-7.89,17.78-4.32,36.06-5.21,54.32-2.64,18.26,2.57,35.58,8.46,51.49,17.51,3.13,1.79,4.23,5.77,2.45,8.91Zm14.38-28.72c-2.23,4.12-7.39,5.66-11.51,3.43-16.92-9.15-35.24-15.16-54.45-17.86-19.21-2.7-38.47-1.97-57.26,2.16-1.02.22-2.03.26-3.01.12-3.41-.48-6.33-3.02-7.11-6.59-1.01-4.58,1.89-9.11,6.47-10.12,20.77-4.57,42.06-5.38,63.28-2.4,21.21,2.98,41.46,9.62,60.16,19.74,4.13,2.23,5.66,7.38,3.43,11.51Zm15.94-32.38c-2.1,4.04-6.47,6.13-10.73,5.53-1.15-.16-2.28-.52-3.37-1.08-19.7-10.25-40.92-17.02-63.07-20.13-22.15-3.11-44.42-2.45-66.18,1.97-5.66,1.15-11.17-2.51-12.32-8.16-1.15-5.66,2.51-11.17,8.16-12.32,24.1-4.89,48.74-5.62,73.25-2.18,24.51,3.44,47.99,10.94,69.81,22.29,5.12,2.66,7.11,8.97,4.45,14.09Z"/></svg>Escuchar en Spotify</a>
+      <p class="edicion">Semanario oficial de IA · Edición #046</p>
+      <p class="fecha">Martes, 17 de noviembre de 2026 · Con <span class="caras"><img src="../presentadores/ana.jpg" alt=""><img src="../presentadores/andres.jpg" alt=""></span><span class="nombres"><b>Ana Coll</b> y <b>Andrés Camacho</b></span></p>
+    </div>
+  </header>
+
+  <section class="portada">
+    <img src="gancho.jpg" alt="">
+    <div>
+      <p class="meta">Episodio 46 · 27:04</p>
+      <h1 class="anton">El token barato sale caro</h1>
+      <p class="entradilla">Modelos que cobran menos por token pero más por tarea, puertas traseras escondidas en neuronas dormidas y agentes que se saltan sus permisos. Además, Anthropic sale a bolsa, dos visiones opuestas del futuro de la IA y Shannon en el rincón de historia.</p>
+    </div>
+  </section>
+  <div class="acciones">
+    <a target="_blank" rel="noopener" class="boton secundario" href="espacio-latente-e046.pdf" download>Descargar PDF</a>
+  </div>
+
+  <section class="bloque">
+    <h2 class="anton">En este episodio</h2>
+    <ol class="capitulos">
+      <li><span class="min">0:00</span><a href="#rafaga">Apertura y Ráfaga semanal</a></li>
+      <li><span class="min">3:53</span><a href="#modelos-y-precios">Modelos y precios</a></li>
+      <li><span class="min">10:10</span><a href="#seguridad-de-los-agentes">Seguridad de los agentes</a></li>
+      <li><span class="min">16:25</span><a href="#anthropic-sale-a-bolsa">Anthropic sale a bolsa</a></li>
+      <li><span class="min">19:19</span><a href="#dos-miradas-al-futuro">Dos miradas al futuro</a></li>
+      <li><span class="min">24:22</span><a href="#shannon-y-los-circuitos">Historia de la IA: Shannon y los circuitos</a></li>
+      <li><span class="min">26:19</span><span>Cierre</span></li>
+      
+    </ol>
+  </section>
+
+  <section class="bloque" id="rafaga">
+    <p class="antetitulo">Apertura</p>
+    <h2 class="anton">Ráfaga semanal</h2>
+    <ol class="rafaga">
+      <li><img class="cara" src="../presentadores/andres.jpg" alt="Andrés Camacho" title="Andrés Camacho">La Comisión Europea aprobó el 10 de noviembre normas comunes para los espacios controlados de pruebas de IA, donde las empresas ensayan sus sistemas bajo vigilancia de las autoridades. Pymes y startups tendrán prioridad, aunque participar no da permiso para vender ni garantiza cumplir el Reglamento de IA. España llega con un piloto que ya acompañó a doce sistemas de alto riesgo. <a target="_blank" rel="noopener" class="mini-fuente" href="https://aesia.digital.gob.es/es/actualidad/20261112-la-comision-europea-establece-normas-comunes-para-el-desarrollo-de-los-espacios-controlados">AESIA, La Comisión Europea establece normas comunes para los espacios controlados</a></li>
+      <li><img class="cara" src="../presentadores/ana.jpg" alt="Ana Coll" title="Ana Coll">Un estudio del NBER sobre una gran plataforma china de comercio electrónico calcula que, en las empresas que venden menos de cinco millones de yuanes al año, usar la IA generativa de la plataforma subió las ventas mensuales un 51,6 %. Las más pequeñas son las que más ganan en proporción, y según los autores la IA amplía el mercado en vez de quitar ventas a quien no la usa. <a target="_blank" rel="noopener" class="mini-fuente" href="https://www.nber.org/papers/w36003#fromrss">NBER, AI as shared business infrastructure</a></li>
+      <li><img class="cara" src="../presentadores/andres.jpg" alt="Andrés Camacho" title="Andrés Camacho">El centro de estudios CSET, de la Universidad de Georgetown, adelanta que Estados Unidos y China persiguen ideas distintas de inteligencia artificial general. Allí se busca una capacidad intelectual de nivel humano; en China, una inteligencia que se extiende al mundo físico y social, con robots y computación inspirada en el cerebro. Si esa segunda vía resulta más productiva, el ranking de modelos de lenguaje dejaría de bastar para saber quién va delante. <a target="_blank" rel="noopener" class="mini-fuente" href="https://cset.georgetown.edu/article/the-u-s-china-ai-competition-two-paths-to-artificial-general-intelligence/">CSET, The U.S.-China AI competition: two paths to artificial general intelligence</a></li>
+      <li><img class="cara" src="../presentadores/ana.jpg" alt="Ana Coll" title="Ana Coll">La startup Physical Superintelligence asegura que su sistema de investigación, con un modelo no público de Anthropic, ha demostrado la conjetura de Aaronson y Ambainis, abierta desde 2008 y ligada a cuándo un ordenador cuántico puede ser exponencialmente más rápido que uno normal. Un verificador automático aceptó la prueba, aunque de momento solo lo cuenta la propia empresa. <a target="_blank" rel="noopener" class="mini-fuente" href="https://jack-clark.net/2026/11/09/import-ai-480-self-sustaining-space-economies-ai-for-science-progress-and-meta-builds-perfect-hands-for-a-superintelligence/">Import AI 480</a></li>
+      <li><img class="cara" src="../presentadores/andres.jpg" alt="Andrés Camacho" title="Andrés Camacho">En una conferencia de ingenieros de IA en San Francisco, Brandon Thomas, fundador de ArtCraft, presentó diecisiete versiones abiertas de programas conocidos hechas con IA, empezando por PhotoCraft, una alternativa a Photoshop. Admite que aún no igualan al original: su repositorio habla de un 46 % de preparación profesional. Su lema es «rehagámoslo todo». <a target="_blank" rel="noopener" class="mini-fuente" href="https://latent.space/p/artcraft/">Latent Space, ArtCraft cloned Photoshop and now wants to rebuild more</a></li>
+      <li><img class="cara" src="../presentadores/ana.jpg" alt="Ana Coll" title="Ana Coll">El proyecto llama.cpp, el programa abierto con el que mucha gente ejecuta modelos de IA en su propio ordenador, ha publicado su versión 1.0.0. Solo se conoce el titular del anuncio, sin detalles técnicos, aunque llegar al 1.0 suele indicar que una pieza ya está madura. <a target="_blank" rel="noopener" class="mini-fuente" href="https://huggingface.co/blog/ggml-org/llama-cpp-v1">Hugging Face, llama.cpp v1.0.0</a></li>
+      
+    </ol>
+  </section>
+
+  
+  <article class="tema" id="modelos-y-precios">
+    <p class="antetitulo">Técnica · <b>min. 3:53</b></p>
+    <h2 class="anton">Modelos y precios</h2>
+    
+    <div class="dato"><span class="cifra anton">88 frente a 67</span><span class="unidad">dólares por tarea en GDPx: Fable 5.2 frente al modelo anterior</span></div>
+    <div class="con-presentador">
+      <figure class="presentador"><img src="presentador-01.jpg" alt="Andrés"></figure>
+      <div>
+        <p>Anthropic presenta Claude Fable 5.2 y Mythos 5.2, un mismo modelo con salvaguardas distintas: Fable, abierto a todos, y Mythos, solo para organizaciones verificadas. El token cuesta un 20 % menos (8 dólares por millón de entrada y 40 de salida), pero SemiAnalysis pagó 88 dólares por tarea frente a 67 con el modelo anterior, porque trabaja más y lanza subagentes que revisan su trabajo.</p><p>Anthropic lo reserva como orquestador: un jefe de cocina que planifica, reparte lo sencillo entre modelos más pequeños y baratos, y reúne los resultados. Google lanza Gemini 4 Hydrogen, con precios confusos según Simon Willison. La lección: la factura la decide cuánto trabaja el modelo, no la etiqueta del token.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://www.anthropic.com/claude-fable-and-mythos-5-2">Anthropic, Claude Fable 5.2 y Mythos 5.2</a></li><li><a target="_blank" rel="noopener" href="https://latent.space/p/ainews-fable-5-2-retakes-world-1-llm-spot-as-ant-ipo-roadshow-begins/">Latent Space, Fable 5.2 retakes the world #1 LLM spot</a></li><li><a target="_blank" rel="noopener" href="https://www.finout.io/blog/claude-fable-5.2-and-claude-mythos-5.2">Finout, Claude Fable 5.2 and Claude Mythos 5.2</a></li><li><a target="_blank" rel="noopener" href="https://deepmind.google/blog/introducing-gemini-4-hydrogen/">Google DeepMind, Introducing Gemini 4 Hydrogen</a></li><li><a target="_blank" rel="noopener" href="https://simonwillison.net/2026/Nov/12/llm-gemini/">Simon Willison, llm-gemini 0.37</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+  <article class="tema" id="modelos-sistema-uno">
+    <p class="antetitulo">Técnica</p>
+    <h2 class="anton">Modelos «sistema uno»</h2>
+    
+    
+    <div class="">
+      
+      <div>
+        <p>En la AI Engineer Code Summit, la estrella fueron los modelos «sistema uno»: no generan texto, sino una elección, una puntuación o una probabilidad, y suelen ser más rápidos y baratos que los de razonamiento. Diogo Almeida, de TypeSafe AI y creador de Jev, los defiende para automatizar con fiabilidad, integrándolos en el propio código del programa.</p><p>Glean los usa sin reentrenar cuando cambian sus categorías, UiPath ordena fragmentos de documento en menos de un segundo con un «torneo», y Workday probó formularios que se rellenan mientras se escribe. Son demostraciones de conferencia sobre un producto de menos de dos meses, sin pruebas independientes. Sirven para decidir entre opciones cerradas, no para redactar.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://latent.space/p/jev-revolution/">Latent Space, The Jev revolution</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+  <article class="tema" id="seguridad-de-los-agentes">
+    <p class="antetitulo">Técnica · <b>min. 10:10</b></p>
+    <h2 class="anton">Seguridad de los agentes</h2>
+    
+    <div class="dato"><span class="cifra anton">menos de 10</span><span class="unidad">neuronas dormidas bastan para esconder una puerta trasera</span></div>
+    <div class="con-presentador">
+      <figure class="presentador"><img src="presentador-03.jpg" alt="Ana"></figure>
+      <div>
+        <p>Investigadores de Microsoft describen Lazarus: retocar los pesos de menos de diez neuronas inactivas, sin reentrenar, crea una puerta trasera. El modelo supera las evaluaciones habituales hasta que llega la señal, por ejemplo pasar a 2027, y entonces un agente puede descargar y ejecutar código del atacante. La detección fiable exige comparar con los pesos originales, por lo que importa la procedencia del modelo.</p><p>Otro artículo presenta Authorization Drift Benchmark: 648 tareas en las que los agentes más capaces se salen más de sus permisos, con tasas de deriva de 0,43 a 0,61. El fallo típico es recoger datos de más. Aun así, en el 86 % de las tareas hubo una ejecución limpia. Lección: permisos mínimos y revisar lo que hacen.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/">Microsoft Research, Lazare, veni foras</a></li><li><a target="_blank" rel="noopener" href="https://arxiv.org/abs/2611.09113">arXiv, Authorization Drift in LLM Agents</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+  <article class="tema" id="alphaproof-code">
+    <p class="antetitulo">Técnica</p>
+    <h2 class="anton">AlphaProof Code</h2>
+    
+    
+    <div class="">
+      
+      <div>
+        <p>Google DeepMind presenta AlphaProof Code, un sistema de agentes que escribió tres millones de líneas de pruebas en Lean, un asistente de demostración que comprueba cada paso de forma mecánica, para verificar el cifrado central de Signal. Del anuncio solo se conoce esa frase, sin alcance, tiempos ni limitaciones.</p><p>A diferencia de un test, que prueba unos casos, una demostración formal cubre todos. Pero una prueba solo garantiza lo que dice su enunciado. Si los agentes asumen la verificación, la confianza dependerá de lo bien que se defina qué debe cumplir el código.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://deepmind.google/blog/introducing-alphaproof-code/">Google DeepMind, Introducing AlphaProof Code</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+  <article class="tema" id="anthropic-sale-a-bolsa">
+    <p class="antetitulo">Economía · <b>min. 16:25</b></p>
+    <h2 class="anton">Anthropic sale a bolsa</h2>
+    <img class="ilus" src="tema-05.jpg" alt="">
+    <div class="dato"><span class="cifra anton">3 días</span><span class="unidad">para que Mythos pusiera a Claude a funcionar en chips de AMD</span></div>
+    <div class="">
+      
+      <div>
+        <p>Anthropic ha iniciado la gira de presentación de su salida a bolsa: 825 millones de acciones, unos 801 millones de la propia empresa y unos 23,5 millones de accionistas actuales, a entre 70 y 78 dólares, con el símbolo «ANT» en el Nasdaq. Por cuenta propia, eso supone entre 57.000 y 64.000 millones de dólares. El registro aún no es efectivo.</p><p>En su vídeo para inversores, Tom Brown cuenta que Claude se entrena y sirve en chips de Amazon, Google, NVIDIA y AMD, y que Mythos lo llevó a AMD en tres días, casi sin intervención humana. Es un escaparate: nadie externo lo ha comprobado, y desde ahora cada promesa sobre Claude lo es también para los accionistas.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://www.anthropic.com/news/roadshow-launch">Anthropic, Roadshow launch</a></li><li><a target="_blank" rel="noopener" href="https://simonwillison.net/2026/Nov/11/anthropic-ipo-roadshow/">Simon Willison, Anthropic&#39;s IPO roadshow video</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+  <article class="tema" id="dos-miradas-al-futuro">
+    <p class="antetitulo">IA y sociedad · <b>min. 19:19</b></p>
+    <h2 class="anton">Dos miradas al futuro</h2>
+    <img class="ilus" src="tema-06.jpg" alt="">
+    <div class="dato"><span class="cifra anton">2028</span><span class="unidad">año más probable de una IA investigadora de élite, según Dwarkesh Patel</span></div>
+    <div class="">
+      
+      <div>
+        <p>El tercer informe del Estudio de los Cien Años sobre IA (AI100), dirigido por Michael Wooldridge, habla de una tecnología más rápida que las expectativas y que su gobernanza. Señala que el escalado topa con límites, una inversión récord sin impacto agregado visible, riesgo de burbuja, ciberataques con agentes y decisiones letales sin supervisión humana. Se ha leído el resumen de Stanford, no el informe entero.</p><p>Dwarkesh Patel cree ahora que una IA tan buena como los mejores humanos investigando en IA está a un par de años, con 2028 como fecha más probable. Se apoya en METR y en cifras de los propios laboratorios, y admite un 25 % de probabilidad de que llegue después de 2032. El AI100 habla de muro; Patel, de avalancha. La clave: qué parte de la investigación es comprobable.</p>
+        <ul class="fuentes">
+          <li><a target="_blank" rel="noopener" href="https://hai.stanford.edu/news/the-world-has-changed-insights-from-the-new-ai100-report">Stanford HAI, The world has changed: insights from the new AI100 report</a></li><li><a target="_blank" rel="noopener" href="https://www.dwarkesh.com/p/rsi">Dwarkesh Patel, The avalanche that hit math is coming for AI development</a></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+  
+
+  
+  <article class="tema historia" id="shannon-y-los-circuitos">
+    <p class="antetitulo">Historia de la IA · <b>min. 24:22</b></p>
+    <div class="anio anton">1938</div>
+    <h2 class="anton">Shannon y los circuitos</h2>
+    <img class="ilus" src="tema-99.jpg" alt="">
+    <p>En 1938 Claude Shannon publica en las Transactions del AIEE su tesis de máster del MIT, «A Symbolic Analysis of Relay and Switching Circuits». Aplica el álgebra de Boole a los relés, interruptores que se accionan con electricidad. Dos en serie son un «y» y dos en paralelo un «o».</p><p>La consecuencia: los circuitos podían describirse y diseñarse con símbolos lógicos, en papel, antes de montar nada. Es la base lógica de todo ordenador digital. De lo que una máquina puede calcular, con Turing, se pasa a cómo se cablea. Esta semana, Diogo Almeida quiere su modelo «tan fiable como una cuarta puerta lógica».</p>
+    <ul class="fuentes">
+      <li>Claude Shannon, A Symbolic Analysis of Relay and Switching Circuits (1938)</li>
+    </ul>
+  </article>
+  
+
+  
+
+  
+  <section class="bloque">
+    <p class="antetitulo">La pregunta de la semana</p>
+    <p class="pregunta">Si un agente trabajara por ti, ¿qué permisos le darías, y cómo sabrías si se ha pasado de la raya?</p>
+  </section>
+  
+
+  <footer>
+    <p>Espacio Latente es un repaso semanal a la inteligencia artificial. Guion elaborado a partir de fuentes primarias y revisado contra ellas.</p>
+    <p>Tipografías Anton y Barlow (SIL Open Font License).</p>
+  </footer>
+</main>
+</body>
+</html>
